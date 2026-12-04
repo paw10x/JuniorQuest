@@ -4,6 +4,7 @@ query GetOffer($id: String!) @auth(level: NO_ACCESS) {
     id
     title
     company
+    industry
     postingUrl
     description
     discoveredAt
@@ -16,6 +17,7 @@ query GetOffer($id: String!) @auth(level: NO_ACCESS) {
     seniorityLevel
     status
     department
+    specializations
     postingLanguage
     requiredLanguages
     requirements
@@ -32,6 +34,7 @@ query FindOfferByUrl($postingUrl: String!) @auth(level: NO_ACCESS) {
     id
     title
     company
+    industry
     postingUrl
     description
     discoveredAt
@@ -44,6 +47,7 @@ query FindOfferByUrl($postingUrl: String!) @auth(level: NO_ACCESS) {
     seniorityLevel
     status
     department
+    specializations
     postingLanguage
     requiredLanguages
     requirements
@@ -60,6 +64,7 @@ query ListOffers($limit: Int! = 100, $offset: Int! = 0) @auth(level: NO_ACCESS) 
     id
     title
     company
+    industry
     postingUrl
     description
     discoveredAt
@@ -72,6 +77,7 @@ query ListOffers($limit: Int! = 100, $offset: Int! = 0) @auth(level: NO_ACCESS) 
     seniorityLevel
     status
     department
+    specializations
     postingLanguage
     requiredLanguages
     requirements

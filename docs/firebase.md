@@ -75,7 +75,7 @@ using JuniorQuest.Database;
 
 var store = new FirebaseOfferStore(httpClient,
     emulator: new Uri("http://127.0.0.1:9399"));
-await store.UpsertManyAsync(offers, cancellationToken);
+await store.UpsertAsync(offer, cancellationToken);
 var existing = await store.FindByUrlAsync(postingUrl, cancellationToken);
 var page = await store.ListAsync(limit: 100, offset: 0,
     cancellationToken: cancellationToken);

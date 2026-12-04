@@ -4,6 +4,7 @@ type JobOffer @table(key: "id") {
   id: String!
   title: String!
   company: String!
+  industry: String
   postingUrl: String! @unique
   description: String!
   discoveredAt: Timestamp! @index
@@ -16,6 +17,7 @@ type JobOffer @table(key: "id") {
   seniorityLevel: String
   status: String!
   department: String
+  specializations: [String!]!
   postingLanguage: String
   requiredLanguages: [String!]!
   requirements: [String!]!

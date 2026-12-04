@@ -2,6 +2,7 @@ mutation UpsertOffer(
   $id: String!
   $title: String!
   $company: String!
+  $industry: String
   $postingUrl: String!
   $description: String!
   $discoveredAt: Timestamp!
@@ -14,6 +15,7 @@ mutation UpsertOffer(
   $seniorityLevel: String
   $status: String!
   $department: String
+  $specializations: [String!]! = []
   $postingLanguage: String
   $requiredLanguages: [String!]!
   $requirements: [String!]!
@@ -30,6 +32,7 @@ mutation UpsertOffer(
     id: $id
     title: $title
     company: $company
+    industry: $industry
     postingUrl: $postingUrl
     description: $description
     discoveredAt_expr: "response.query.existing != null ? response.query.existing.discoveredAt : vars.discoveredAt"
@@ -42,6 +45,7 @@ mutation UpsertOffer(
     seniorityLevel: $seniorityLevel
     status: $status
     department: $department
+    specializations: $specializations
     postingLanguage: $postingLanguage
     requiredLanguages: $requiredLanguages
     requirements: $requirements

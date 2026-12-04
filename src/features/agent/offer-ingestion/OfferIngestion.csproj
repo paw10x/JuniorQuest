@@ -4,4 +4,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+  <ItemGroup>
+    <None Update="prompts/offer-discovery.md" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
 </Project>
