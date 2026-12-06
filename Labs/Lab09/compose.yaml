@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: rozmowy
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab_local_password
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/import.sql:/docker-entrypoint-initdb.d/10-import.sql:ro
+      - ./Lab09/data/przykladowe_rozmowy:/lab-data:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "lab", "-d", "rozmowy"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  postgres_data:
